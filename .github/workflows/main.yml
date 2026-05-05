@@ -1,0 +1,22 @@
+# ワークフロー名
+name: Hello GitHub Actions
+
+# トリガー：mainブランチへのpush
+on:
+  push:
+    branches:
+      - 'main'
+
+# ジョブの定義
+jobs:
+  build:
+    # 最新のUbuntu環境を使用
+    runs-on: ubuntu-latest
+
+    steps:
+      # リポジトリのコードをチェックアウト
+      - uses: actions/checkout@v3
+
+      # 1行のスクリプトを実行
+      - name: Run a one-line script
+        run: echo Hello GitHub Actions!!
